@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}contact{% endblock title %}
+
+{% block body %}
+
+<div class="container my-5">
+    
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4 text-dark mb-3">Get In Touch</h1>
+        <p class="lead text-muted">We're here to help you with any questions about our products, orders, or performance gear.</p>
+        <div class="d-flex justify-content-center">
+            <div style="height: 4px; width: 80px; background-color: #198754; border-radius: 2px;"></div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        
+        <div class="col-lg-7">
+            <h3 class="fw-bold text-success mb-4">Send Us a Message</h3>
+            
+            <form action= {% url "contact" %} method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-bold">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="subject" class="form-label fw-bold">Subject</label>
+                    <input type="text" class="form-control" id="subject" name="subject" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="message" class="form-label fw-bold">Your Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-lg w-100 fw-bold">
+                    Submit Inquiry <i class="bi bi-send-fill ms-2"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <h3 class="fw-bold text-success mb-4">Our Details</h3>
+
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-envelope-fill display-6 text-success me-3"></i>
+                <div>
+                    <h6 class="fw-bold mb-0">Email</h6>
+                    <p class="mb-0 text-muted">support@sportswearhub.com</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-telephone-fill display-6 text-success me-3"></i>
+                <div>
+                    <h6 class="fw-bold mb-0">Phone</h6>
+                    <p class="mb-0 text-muted">+92 3064622331</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center mb-5">
+                <i class="bi bi-geo-alt-fill display-6 text-success me-3"></i>
+                <div>
+                    <h6 class="fw-bold mb-0">Address</h6>
+                    <p class="mb-0 text-muted">874 R1Johar Town, Lahore</p>
+                </div>
+            </div>
+            
+            <h4 class="fw-bold text-dark mb-3">Our Location</h4>
+            <div class="p-3 bg-light rounded shadow-sm" style="height: 250px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13605.70768368213!2d74.2730208!3d31.4552522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919045972400001:0x7066546ac8abe2e7!2sPureLogics!5e0!3m2!1sen!2s!4v1734000000000" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Map of SportsWearHub location"
+                ></iframe>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock body %}

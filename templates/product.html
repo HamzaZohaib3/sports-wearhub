@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ category|title }} Shop
+{% endblock title %}
+
+{% block body %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-dark text-light py-5">
+    <div class="container text-center">
+        <h1 class="fw-bold display-4">
+            {{ category|title }} Store
+        </h1>
+
+        {% if category == "cricket" %}
+            <p class="lead text-secondary">
+                Premium cricket equipment designed for performance and durability
+            </p>
+        {% elif category == "football" %}
+            <p class="lead text-secondary">
+                High-quality football gear for every level of play
+            </p>
+        {% elif category == "tennis" %}
+            <p class="lead text-secondary">
+                Professional tennis equipment built for precision
+            </p>
+        {% else %}
+            <p class="lead text-secondary">
+                Explore our premium sports products
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Messages -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<!-- Search Bar -->
+<div class="container mt-4">
+    <form method="GET" class="d-flex">
+        <input type="text"
+               name="search"
+               class="form-control me-2"
+               placeholder="Search {{ category }} products"
+               value="{{ search_query }}">
+        <button class="btn btn-success">Search</button>
+    </form>
+</div>
+
+<!-- Products Section -->
+<div class="container my-5">
+    <div class="row g-4">
+
+        {% for product in products %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow border-0">
+
+                {% if product.picture %}
+                    <img src="{{ product.picture.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/no-image.png' %}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">{{ product.name }}</h5>
+                    <p class="text-muted small">{{ product.description }}</p>
+                    <h6 class="fw-bold text-success">Rs. {{ product.price }}</h6>
+
+                    {% if product.quantity == 0 %}
+                        <span class="badge bg-danger">Out of Stock</span>
+                    {% endif %}
+                </div>
+
+                <div class="card-footer bg-white border-0 text-center">
+                    <form method="POST" action="{% url 'add_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-success w-100 fw-bold"
+                                {% if product.quantity == 0 %}disabled{% endif %}>
+                            Add to Cart
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center text-muted py-5">
+            <h5>No products found</h5>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock body %}

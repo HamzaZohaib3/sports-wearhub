@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Orders{% endblock title %}
+
+{% block body %}
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4 text-center">📦 My Orders</h2>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if orders %}
+    <div class="table-responsive">
+        <table class="table align-middle shadow-sm">
+            <thead class="table-success">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Date</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+
+                <td>
+                    {% for item in order.items.all %}
+                        {{ item.product.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+
+                    <td>
+                        {{ order.date }}
+                    </td>
+
+                    <td class="fw-bold text-success">
+                        Rs. {{ order.total_price }}
+                    </td>
+
+                    <td>
+                        {% if order.status == "Pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif order.status == "Confirmed" %}
+                            <span class="badge bg-primary">Confirmed</span>
+                        {% elif order.status == "Shipped" %}
+                            <span class="badge bg-info text-dark">Shipped</span>
+                        {% elif order.status == "Delivered" %}
+                            <span class="badge bg-success">Delivered</span>
+                        {% elif order.status == "Cancelled" %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ order.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <h4 class="text-muted">No orders found 📭</h4>
+        <a href="{% url 'home' %}" class="btn btn-success mt-3">
+            Start Shopping
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock body %}

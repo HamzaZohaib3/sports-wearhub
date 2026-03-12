@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock title %}
+
+
+
+{% block body %}
+
+<!-- About Header -->
+<div class="container-fluid bg-dark text-light py-5">
+    <div class="container text-center">
+        <h1 class="fw-bold display-4">About SportsWearHub</h1>
+        <p class="lead mt-3">
+            Powering performance. Inspiring athletes. Built for champions.
+        </p>
+    </div>
+</div>
+
+<!-- About Content -->
+<div class="container my-5">
+    <div class="row align-items-center g-5">
+
+        <div class="col-md-6">
+            <img 
+                src=  "/static/about.png"
+                class="img-fluid rounded shadow"
+                alt="About">
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3">Who We Are</h2>
+            <p class="text-muted">
+                SportsWearHub is a performance-driven sportswear brand dedicated to athletes who demand
+                excellence. We design and deliver high-quality sports apparel and equipment that empower
+                individuals to push their limits.
+            </p>
+
+            <p class="text-muted">
+                From beginners to professionals, our products are engineered with precision, durability,
+                and innovation to meet the evolving needs of modern athletes.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Mission, Vision, Values -->
+<div class="container my-5 py-5">
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <div class="p-4 shadow rounded h-100">
+                <i class="bi bi-bullseye display-4 text-success mb-3"></i>
+                <h5 class="fw-bold">Our Mission</h5>
+                <p class="text-muted mt-2">
+                    To inspire confidence and enhance performance by delivering innovative sportswear
+                    solutions built for endurance and excellence.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 shadow rounded h-100">
+                <i class="bi bi-eye display-4 text-success mb-3"></i>
+                <h5 class="fw-bold">Our Vision</h5>
+                <p class="text-muted mt-2">
+                    To become a globally recognized sportswear brand known for quality, innovation,
+                    and athlete-first design.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-4 shadow rounded h-100">
+                <i class="bi bi-award display-4 text-success mb-3"></i>
+                <h5 class="fw-bold">Our Values</h5>
+                <p class="text-muted mt-2">
+                    Integrity, innovation, and commitment to quality guide everything we create
+                    and deliver.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="container-fluid bg-success text-light py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Built for Performance. Designed for You.</h2>
+        <p class="lead mb-4">
+            Join thousands of athletes who trust SportsWearHub for their training and competition needs.
+        </p>
+        <a href="/contact/" class="btn btn-light fw-bold px-4">
+            Contact Us
+        </a>
+    </div>
+</div>
+
+{% endblock body %}

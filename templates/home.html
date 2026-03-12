@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock title %}
+
+
+{% block body %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+    
+<div class="position-relative">
+    <img src="/static/topimage.png" class="d-block w-100" style="height: 700px; width: auto;" alt="Dynamic image showcasing athletes in training gear">
+    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-start p-5">
+        <h1 class="fw-bold display-1 text-light m-0" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);">UNLEASH </h1>
+        <h1 class="fw-bold display-1 text-success m-0" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);">YOUR POWER</h1>
+        <p class="text-light lead mt-3" style="text-shadow: 1px 1px 3px rgb(227, 221, 221);">Engineered for elite performance. Our latest gear is</p>
+        <p class="text-light lead" style="text-shadow: 1px 1px 3px rgb(227, 221, 221);">designed to break records and redefine limits.</p>
+    </div>
+</div>
+    
+
+<div class="container mb-5">
+    
+    <div class="text-center my-5 py-3">
+        <h1 class="fw-bold display-3 text-dark mb-3">Shop By Sport</h1>
+        <div class="d-flex justify-content-center">
+            <div style="height: 4px; width: 80px; background-color: #198754; border-radius: 2px;"></div>
+        </div>
+    </div>
+    
+    <div class="row row-cols-2 row-cols-md-5 g-4 justify-content-center">
+        
+        <div class="col">
+            <a href={% url "product" 'cricket'  %} class="text-decoration-none d-block">
+                <div class="card shadow-lg border-0 h-100 position-relative overflow-hidden">
+                    <img src="/static/cricket.png" class="card-img-top" alt="Cricket Gear" style="height: 350px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                        <h4 class="fw-bolder text-light mb-0" 
+                            style="text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);">
+                            CRICKET
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col">
+            <a href={% url "product" 'football' %} class="text-decoration-none d-block">
+                <div class="card shadow-lg border-0 h-100 position-relative overflow-hidden">
+                    <img src="/static/football.png" class="card-img-top" alt="Football Gear" style="height: 350px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                        <h4 class="fw-bolder text-light mb-0" 
+                            style="text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);">
+                            FOOTBALL
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col">
+            <a href={% url "product" 'badminton' %} class="text-decoration-none d-block">
+                <div class="card shadow-lg border-0 h-100 position-relative overflow-hidden">
+                    <img src="/static/badminton.png" class="card-img-top" alt="Badminton Gear" style="height: 350px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                        <h4 class="fw-bolder text-light mb-0" 
+                            style="text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);">
+                            BADMINTON
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col">
+            <a href={% url "product" 'tennis' %} class="text-decoration-none d-block">
+                <div class="card shadow-lg border-0 h-100 position-relative overflow-hidden">
+                    <img src="/static/tennis.png" class="card-img-top" alt="Tennis Gear" style="height: 350px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                        <h4 class="fw-bolder text-light mb-0" 
+                            style="text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);">
+                            TENNIS
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col">
+            <a href={% url "product" 'training' %} class="text-decoration-none d-block">
+                <div class="card shadow-lg border-0 h-100 position-relative overflow-hidden">
+                    <img src="/static/athlete.png" class="card-img-top" alt="Training Gear" style="height: 350px; object-fit: cover;">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                        <h4 class="fw-bolder text-light mb-0" 
+                            style="text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);">
+                            TRAINING
+                        </h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+    </div>
+</div>
+
+<div class="container my-5 py-5">
+    <div class="row text-center"> 
+        <div class="col-md-4 mb-4">
+            <div class="mb-4">
+                <i class="bi bi-trophy display-3 text-success"></i>
+            </div>
+            <h5 class="fw-bolder text-dark mb-3">PRO GRADE QUALITY</h5>
+            <p class="text-muted px-4">
+                Equipment tested by professionals to ensure maximum durability and performance.
+            </p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="mb-4">
+                <i class="bi bi-lightning-charge display-3 text-success"></i>
+            </div>
+            <h5 class="fw-bolder text-dark mb-3">INNOVATION FIRST</h5>           
+            <p class="text-muted px-4">
+                Cutting-edge materials and ergonomic designs to give you the competitive edge.
+            </p>
+        </div>
+      
+        <div class="col-md-4 mb-4">
+            <div class="mb-4">
+                <i class="bi bi-shield-check display-3 text-success"></i>
+            </div>          
+            <h5 class="fw-bolder text-dark mb-3">LIFETIME WARRANTY</h5>          
+            <p class="text-muted px-4">
+                We stand behind our gear. If it fails, we replace it. No questions asked.
+            </p>
+        </div>
+        
+    </div>
+</div>
+
+<footer class="bg-dark text-light pt-5 pb-3 mt-5">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <h4 class="mb-3">
+                    <a class="text-decoration-none" href="#">
+                        <span class="fw-bold fst-italic text-light">SportsWear</span>
+                        <span class="fw-bold fst-italic text-success">Hub</span>
+                    </a>
+                </h4>
+                
+                <p class="text-secondary small">
+                    Elevating athlete performance with cutting-edge technology and design. Built for the dedicated, designed for the bold.
+                </p>
+            </div>
+
+            <div class="col-6 col-md-2 mb-4">
+                <h5 class="fw-bold mb-3 text-uppercase">Shop</h5>
+                <ul class="list-unstyled text-secondary">
+                    <li class="mb-2"><a href="/shop/men/" class="text-decoration-none text-secondary small">Men</a></li>
+                    <li class="mb-2"><a href="/shop/women/" class="text-decoration-none text-secondary small">Women</a></li>
+                    <li class="mb-2"><a href="/shop/kids/" class="text-decoration-none text-secondary small">Kids</a></li>
+                    <li class="mb-2"><a href="/shop/equipment/" class="text-decoration-none text-secondary small">Equipment</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-uppercase">Support</h5>
+                <ul class="list-unstyled text-secondary">
+                    <li class="mb-2"><a href="/support/help/" class="text-decoration-none text-secondary small">Help Center</a></li>
+                    <li class="mb-2"><a href="/support/returns/" class="text-decoration-none text-secondary small">Returns</a></li>
+                    <li class="mb-2"><a href="/support/shipping/" class="text-decoration-none text-secondary small">Shipping</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3 text-uppercase">Stay Connected</h5>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/hamza_zohaib3/" class="text-light me-3"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="https://x.com/HamzaZohaib7" class="text-light me-3"><i class="bi bi-twitter fs-5"></i></a>
+                    <a href="https://www.instagram.com/hamza_zohaib3/" class="text-light me-3"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="https://www.youtube.com/@hamzazohaib9868/featured" class="text-light"><i class="bi bi-youtube fs-5"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="text-secondary mt-2 mb-3">
+        <div class="row small pb-2">
+            <div class="col-md-6 text-secondary">
+                &copy; 2025 SportsWearHub. All rights reserved.
+            </div>
+            <div class="col-md-6 text-md-end text-secondary">
+                <a href="/privacy/" class="text-decoration-none text-secondary me-3">Privacy Policy</a>
+                <a href="/terms/" class="text-decoration-none text-secondary">Terms of Service</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+
+{% endblock body %}

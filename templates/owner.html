@@ -1,0 +1,110 @@
+{% extends "owner_base.html" %}
+{% load static %}
+
+{% block title %}Owner Dashboard{% endblock title %}
+
+{% block body %}
+
+<div class="container my-5">
+
+    <h2 class="fw-bold mb-4">Owner Dashboard</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Orders Table -->
+    <h4>Order History</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order_items %}
+            <tr>
+                <td>{{ item.order.id }}</td>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>Rs. {{ item.total_price }}</td>
+                <td>{{ item.order.status }}</td>
+                <td>{{ item.order.date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Sales Graph -->
+    <h4 class="mt-5">Sales Overview</h4>
+    <canvas id="salesChart" style="max-width: 800px;"></canvas>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+
+    // Prepare data for chart
+    const products = [
+        {% for item in order_items %}
+            "{{ item.product.name }}",
+        {% endfor %}
+    ];
+
+    const sales = [
+        {% for item in order_items %}
+            {{ item.total_price }},
+        {% endfor %}
+    ];
+
+    const uniqueProducts = [...new Set(products)];
+    const productSales = uniqueProducts.map(name => {
+        let total = 0;
+        products.forEach((p, i) => {
+            if(p === name) total += sales[i];
+        });
+        return total;
+    });
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: uniqueProducts,
+            datasets: [{
+                label: 'Total Sales (Rs)',
+                data: productSales,
+                backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                borderColor: 'rgba(40, 167, 69, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 100
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock body %}

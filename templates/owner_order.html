@@ -1,0 +1,65 @@
+{% extends "owner_base.html" %}
+
+{% block title %}Owner Orders{% endblock title %}
+
+{% block body %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">📦 Orders for Your Products</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if orders_dict %}
+        {% for order_id, data in orders_dict.items %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header">
+                <strong>Order #{{ data.order.id }}</strong> — Date: {{ data.order.date }} — Total: Rs. {{ data.order.total_price }}
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price per Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in data.items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>Rs. {{ item.price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <form method="POST" action="{% url 'owner_update_order' data.order.id %}">
+                    {% csrf_token %}
+                    <label for="status">Update Status:</label>
+                    <select name="status" id="status" class="form-select w-auto d-inline">
+                        <option value="Pending" {% if data.order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Confirmed" {% if data.order.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                        <option value="Shipped" {% if data.order.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                        <option value="Delivered" {% if data.order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                        <option value="Cancelled" {% if data.order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn btn-success btn-sm">Update</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center py-5">
+            <h4 class="text-muted">No orders found for your products.</h4>
+        </div>
+    {% endif %}
+</div>
+{% endblock body %}
