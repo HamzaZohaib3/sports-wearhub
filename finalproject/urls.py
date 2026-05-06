@@ -38,6 +38,7 @@ urlpatterns = [
     path('add_cart/<id>/',views.add_cart, name= 'add_cart'),
     path('owner/',views.owner, name= 'owner'),
     path('registration/',views.registration, name= 'registration'),
+    path('choose-role/', views.choose_role, name='choose_role'),
     path('login/',views.login, name= 'login'),
     path('addproduct/',views.addproduct, name= 'addproduct'),
     path('inventory_management/',views.inventory_management, name= 'inventory_management'),

@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}My Cart{% endblock title %}
+{% block title %}My Cart{% endblock %}
 
 {% block body %}
 
 {% if messages %}
     {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        <div class="alert 
+            {% if message.tags == 'error' %}
+                alert-danger
+            {% else %}
+                alert-success
+            {% endif %}
+            alert-dismissible fade show">
+
             {{ message }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -34,70 +41,78 @@
             <tbody>
                 {% for item in cart_items %}
                 <tr>
+
+                    <!-- Image -->
                     <td>
                         {% if item.f_id.picture %}
                             <img src="{{ item.f_id.picture.url }}" width="80" class="rounded">
                         {% else %}
-                            <span>No Image</span>
+                            No Image
                         {% endif %}
                     </td>
 
+                    <!-- Name + Variation -->
                     <td class="fw-semibold">
                         {{ item.f_id.name }}
+                        {% if item.variation_type and item.variation_value %}
+                            <br>
+                            <small class="text-muted">
+                                {{ item.variation_type }}: {{ item.variation_value }}
+                            </small>
+                        {% endif %}
                     </td>
 
+                    <!-- Price -->
                     <td class="text-success fw-bold">
                         Rs. {{ item.f_id.price }}
                     </td>
 
-                    <!-- Quantity -->
+                   <!-- Quantity -->
                     <td>
                         <div class="d-flex align-items-center gap-2">
 
-                            <!-- Decrease -->
                             <form method="POST" action="{% url 'decrease' item.id %}">
                                 {% csrf_token %}
-                                <button type="submit" 
-                                class="btn btn-sm btn-outline-secondary"
-                                {% if item.quantity <= 1  %}disabled{% endif %}>
-                                −</button>
+                                <button class="btn btn-sm btn-outline-secondary"
+                                        {% if item.quantity <= 1 %}disabled{% endif %}>
+                                    −
+                                </button>
                             </form>
 
                             <span class="fw-bold">{{ item.quantity }}</span>
 
-                            <!-- Increase -->
                             <form method="POST" action="{% url 'increase' item.id %}">
                                 {% csrf_token %}
-                                <button type="submit"
-                                        class="btn btn-sm btn-outline-secondary"
-                                        {% if item.quantity >= item.f_id.quantity %}disabled{% endif %}>
+                                <button class="btn btn-sm btn-outline-secondary"
+                                        {% if item.quantity >= item.stock_limit %}disabled{% endif %}>  {# ✅ clean single check #}
                                     +
                                 </button>
-                            </form> 
+                            </form>
 
                         </div>
                     </td>
-
                     <!-- Remove -->
                     <td>
                         <form method="POST" action="{% url 'remove_from_cart' item.id %}">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                            <button class="btn btn-sm btn-outline-danger">
                                 Remove
                             </button>
                         </form>
                     </td>
+
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 
-    <!-- Cart Summary -->
+    <!-- Summary -->
     <div class="row justify-content-end mt-4">
         <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body">
+
                     <h5 class="fw-bold mb-3">Cart Summary</h5>
 
                     <div class="d-flex justify-content-between">
@@ -112,27 +127,19 @@
                         </span>
                     </div>
 
-                    <div class="d-flex justify-content-between mt-2">
-                        <span>Payment Method</span>
-                        <span class="fw-bold text-success">
-                            Cash on delivery
-                        </span>
-                    </div>
-
                     <hr>
-                    <form method = "POST" action = {% url "checkout" %} >
-                        {% csrf_token %}
-                        <button class="btn btn-success w-100 fw-bold" type="submit">
-                            Proceed to Checkout
-                        </button>
-                    </form>
+
+
+<a href="{% url 'checkout' %}" class="btn btn-success w-100 fw-bold">
+    Proceed to Checkout
+</a>
+
                 </div>
             </div>
         </div>
     </div>
 
     {% else %}
-    <!-- Empty Cart -->
     <div class="text-center py-5">
         <h4 class="text-muted">Your cart is empty 🛒</h4>
         <a href="{% url 'home' %}" class="btn btn-success mt-3">
@@ -143,4 +150,4 @@
 
 </div>
 
-{% endblock body %}
+{% endblock %}

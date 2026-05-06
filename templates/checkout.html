@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block body %}
+<div class="container my-5" style="max-width: 600px;">
+
+    <h2 class="fw-bold mb-4 text-center">📦 Checkout</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Order Summary -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Order Summary</h5>
+            {% for item in cart_items %}
+            <div class="d-flex justify-content-between mb-1">
+                <span>{{ item.f_id.name }}
+                    {% if item.variation_type %}
+                        <small class="text-muted">({{ item.variation_type }}: {{ item.variation_value }})</small>
+                    {% endif %}
+                    × {{ item.quantity }}
+                </span>
+                <span class="fw-bold text-success">Rs. {{ item.f_id.price }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Delivery Address Form -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">🏠 Delivery Details</h5>
+
+            <form method="POST" action="{% url 'checkout' %}">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Address</label>
+                    <textarea name="address" class="form-control" rows="3"
+                              placeholder="House #, Street, Area..." required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">City</label>
+                    <input type="text" name="city" class="form-control"
+                           placeholder="e.g. Lahore" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control"
+                           placeholder="e.g. 03001234567" required>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 fw-bold">
+                    ✅ Place Order
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

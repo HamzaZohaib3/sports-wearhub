@@ -2,99 +2,193 @@
 {% load static %}
 
 {% block title %}
-    {{ category|title }} Shop
-{% endblock title %}
+{{ category|title }} Shop
+{% endblock %}
 
 {% block body %}
 
-<!-- Hero Section -->
-<div class="container-fluid bg-dark text-light py-5">
+<!-- HERO -->
+<div class="bg-dark text-white py-5 mb-4">
     <div class="container text-center">
-        <h1 class="fw-bold display-4">
-            {{ category|title }} Store
-        </h1>
-
-        {% if category == "cricket" %}
-            <p class="lead text-secondary">
-                Premium cricket equipment designed for performance and durability
-            </p>
-        {% elif category == "football" %}
-            <p class="lead text-secondary">
-                High-quality football gear for every level of play
-            </p>
-        {% elif category == "tennis" %}
-            <p class="lead text-secondary">
-                Professional tennis equipment built for precision
-            </p>
-        {% else %}
-            <p class="lead text-secondary">
-                Explore our premium sports products
-            </p>
-        {% endif %}
+        <h1 class="fw-bold display-5">{{ category|title }} Collection</h1>
+        <p class="text-light opacity-75">Find the best products with amazing deals</p>
     </div>
 </div>
 
-<!-- Messages -->
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    {% endfor %}
-{% endif %}
+<!-- MESSAGES -->
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert 
+                {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}
+                alert-dismissible fade show">
+                {{ message }}
+                <button class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
 
-<!-- Search Bar -->
-<div class="container mt-4">
-    <form method="GET" class="d-flex">
-        <input type="text"
-               name="search"
-               class="form-control me-2"
-               placeholder="Search {{ category }} products"
+<!-- SEARCH -->
+<div class="container mb-4">
+    <form method="GET" class="input-group">
+        <input type="text" name="search" class="form-control"
+               placeholder="Search products..."
                value="{{ search_query }}">
         <button class="btn btn-success">Search</button>
     </form>
 </div>
 
-<!-- Products Section -->
-<div class="container my-5">
+<!-- PRODUCTS GRID -->
+<div class="container">
     <div class="row g-4">
 
         {% for product in products %}
-        <div class="col-md-4">
-            <div class="card h-100 shadow border-0">
+        <div class="col-md-4 col-sm-6">
 
-                {% if product.picture %}
-                    <img src="{{ product.picture.url }}" class="card-img-top" alt="{{ product.name }}">
-                {% else %}
-                    <img src="{% static 'images/no-image.png' %}" class="card-img-top">
-                {% endif %}
+            <div class="card border-0 shadow-lg h-100 product-card">
 
-                <div class="card-body text-center">
-                    <h5 class="fw-bold">{{ product.name }}</h5>
-                    <p class="text-muted small">{{ product.description }}</p>
-                    <h6 class="fw-bold text-success">Rs. {{ product.price }}</h6>
-
-                    {% if product.quantity == 0 %}
-                        <span class="badge bg-danger">Out of Stock</span>
+                <!-- IMAGE -->
+                <div class="text-center p-3 bg-light">
+                    {% if product.picture %}
+                        <img src="{{ product.picture.url }}"
+                             class="img-fluid rounded"
+                             style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <img src="{% static 'images/no-image.png' %}"
+                             class="img-fluid"
+                             style="height: 200px; object-fit: cover;">
                     {% endif %}
                 </div>
 
-                <div class="card-footer bg-white border-0 text-center">
-                    <form method="POST" action="{% url 'add_cart' product.id %}">
-                        {% csrf_token %}
-                        <button type="submit"
-                                class="btn btn-success w-100 fw-bold"
-                                {% if product.quantity == 0 %}disabled{% endif %}>
-                            Add to Cart
+                <!-- BODY -->
+                <div class="card-body text-center">
+
+                    <h5 class="fw-bold mb-1">{{ product.name }}</h5>
+
+                    <p class="text-muted small mb-2">
+                        {{ product.description|truncatechars:60 }}
+                    </p>
+
+                    <h6 class="text-success fw-bold mb-2">
+                        Rs. {{ product.price }}
+                    </h6>
+
+                    {% if product.quantity == 0 and not product.variations.all %}
+                        <span class="badge bg-danger">Out of Stock</span>
+                    {% endif %}
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="card-footer bg-white border-0">
+
+                    {% if product.variations.all %}
+
+                        <button class="btn btn-primary w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#variationModal{{ product.id }}">
+                            Choose Options
                         </button>
-                    </form>
+
+                    {% else %}
+
+                        <form method="POST" action="{% url 'add_cart' product.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-success w-100"
+                                    {% if product.quantity == 0 %}disabled{% endif %}>
+                                Add to Cart
+                            </button>
+                        </form>
+
+                    {% endif %}
+
                 </div>
 
             </div>
         </div>
+
+        <!-- VARIATION MODAL -->
+        <div class="modal fade" id="variationModal{{ product.id }}" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+
+                    <form method="POST" action="{% url 'add_cart' product.id %}">
+                        {% csrf_token %}
+
+                        <!-- HEADER -->
+                        <div class="modal-header bg-dark text-white">
+                            <h5 class="modal-title">{{ product.name }}</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <!-- BODY -->
+                        <div class="modal-body">
+
+                            {% regroup product.variations.all by variation_type as groups %}
+
+                                {% for group in groups %}
+
+                                    <h6 class="fw-bold text-uppercase text-muted mt-2">
+                                        {{ group.grouper }}
+                                    </h6>
+
+                                    <!-- ✅ hidden input BEFORE the radios -->
+                                    <input type="hidden" name="variation_type" value="{{ group.grouper }}">
+
+                                    <div class="row g-2 mb-3">
+                                        {% for v in group.list %}
+                                        <div class="col-6 col-md-4">
+                                            <label class="border rounded p-2 w-100 text-center variation-box">
+
+                                                <!-- ✅ disabled when out of stock -->
+                                                <input type="radio"
+                                                    name="variation_value"
+                                                    value="{{ v.variation_value }}"
+                                                    {% if v.stock == 0 %}disabled{% endif %}
+                                                    required
+                                                    class="form-check-input mb-2">
+
+                                                {% if v.image %}
+                                                    <img src="{{ v.image.url }}"
+                                                        class="img-fluid rounded mb-2"
+                                                        style="width: 90px; height: 90px; object-fit: cover;">
+                                                {% endif %}
+
+                                                <!-- ✅ grey out name if out of stock -->
+                                                <div class="fw-semibold {% if v.stock == 0 %}text-muted{% endif %}">
+                                                    {{ v.variation_value }}
+                                                </div>
+
+                                                <!-- ✅ red "Out of Stock" text instead of stock number -->
+                                                <small class="{% if v.stock == 0 %}text-danger{% else %}text-muted{% endif %}">
+                                                    {% if v.stock == 0 %}Out of Stock{% else %}Stock: {{ v.stock }}{% endif %}
+                                                </small>
+
+                                            </label>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+
+                                {% endfor %}
+
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="modal-footer">
+                            <button class="btn btn-success w-100 py-2">
+                                Add to Cart
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
         {% empty %}
-        <div class="text-center text-muted py-5">
+        <div class="text-center py-5 text-muted">
             <h5>No products found</h5>
         </div>
         {% endfor %}
@@ -102,4 +196,4 @@
     </div>
 </div>
 
-{% endblock body %}
+{% endblock %}

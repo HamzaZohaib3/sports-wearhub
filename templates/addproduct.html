@@ -6,12 +6,19 @@
 
 <h4 class="fw-bold mb-4">Add New Product</h4>
 
-<!-- Django Messages -->
 {% if messages %}
     {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
+        <div class="alert 
+            {% if message.tags == 'error' %}
+                alert-danger
+            {% else %}
+                alert-success
+            {% endif %}
+            alert-dismissible fade show" role="alert">
+
             {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     {% endfor %}
 {% endif %}
@@ -19,54 +26,139 @@
 <form method="POST" enctype="multipart/form-data" class="card shadow-sm p-4">
     {% csrf_token %}
 
-    <!-- Product Name -->
+    <!-- Product Info -->
     <div class="mb-3">
         <label class="form-label fw-semibold">Product Name</label>
-        <input type="text" name="name" class="form-control" placeholder="Enter product name" required>
+        <input type="text" name="name" class="form-control" required>
     </div>
 
-    <!-- Price -->
     <div class="mb-3">
         <label class="form-label fw-semibold">Price</label>
-        <input type="number" name="price" class="form-control" placeholder="Enter price" required>
+        <input type="number" name="price" class="form-control" required>
     </div>
 
-    <!-- Quantity -->
-    <div class="mb-3">
-        <label class="form-label fw-semibold">Number of Products</label>
-        <input type="number" name="quantity" class="form-control" placeholder="Enter quantity" required>
-    </div>
-
-    <!-- Category Dropdown -->
     <div class="mb-3">
         <label class="form-label fw-semibold">Category</label>
         <select name="category" class="form-select" required>
-            <option value="" selected disabled>Select category</option>
-            <option value="Cricket">Cricket</option>
-            <option value="Football">Football</option>
-            <option value="Tennis">Tennis</option>
-            <option value="Badminton">Badminton</option>
-            <option value="Training">Training</option>
+            <option disabled selected>Select category</option>
+            <option value="cricket">Cricket</option>
+            <option value="football">Football</option>
+            <option value="badminton">Badminton</option>
+            <option value="tennis">Tennis</option>
+            <option value="others">Others</option>
         </select>
     </div>
 
-    <!-- Description -->
     <div class="mb-3">
         <label class="form-label fw-semibold">Description</label>
-        <textarea name="description" rows="3" class="form-control" placeholder="Enter product description" required></textarea>
+        <textarea name="description" class="form-control" required></textarea>
     </div>
 
-    <!-- Product Image -->
-    <div class="mb-4">
+    <div class="mb-3">
         <label class="form-label fw-semibold">Product Image</label>
         <input type="file" name="picture" class="form-control" required>
     </div>
 
-    <!-- Submit Button -->
+    <!-- 🔥 STOCK (ONLY FOR NON-VARIATION PRODUCTS) -->
+    <div class="mb-4">
+        <label class="form-label fw-semibold">
+            Stock (Only if no variations)
+        </label>
+        <input type="number" name="quantity" class="form-control"
+               placeholder="Leave empty if using variations">
+    </div>
+
+    <hr>
+
+    <!-- VARIATIONS SECTION -->
+    <h5 class="fw-bold">Product Variations (Optional)</h5>
+
+    <!-- 🔥 hidden flag -->
+    <input type="hidden" id="has_variations" name="has_variations" value="0">
+
+    <div id="variations-container"></div>
+
+    <button type="button" class="btn btn-outline-primary mt-2" onclick="addVariation()">
+        + Add Variation
+    </button>
+
+    <hr>
+
     <button type="submit" class="btn btn-success w-100 fw-bold">
         Add Product
     </button>
 
 </form>
+
+<script>
+let variationIndex = 0;
+
+function addVariation() {
+    document.getElementById("has_variations").value = "1"; // 🔥 mark variation active
+
+    const container = document.getElementById("variations-container");
+
+    const variationHTML = `
+        <div class="card p-3 mt-3 variation-box">
+            
+            <div class="d-flex justify-content-between align-items-center gap-2">
+                <input type="text" name="variation_name_${variationIndex}" 
+                       class="form-control variation-name" 
+                       placeholder="Variation Name (e.g. Size / Color)" required>
+
+                <button type="button" class="btn btn-danger btn-sm"
+                        onclick="this.closest('.variation-box').remove()">
+                    Remove
+                </button>
+            </div>
+
+            <div class="mt-3" id="values-${variationIndex}"></div>
+
+            <button type="button" class="btn btn-outline-secondary btn-sm mt-2"
+                    onclick="addValue(${variationIndex})">
+                + Add Value
+            </button>
+        </div>
+    `;
+
+    container.insertAdjacentHTML("beforeend", variationHTML);
+    variationIndex++;
+}
+
+function addValue(index) {
+    const variationBox = document.querySelectorAll(".variation-box")[index];
+    const variationName = variationBox.querySelector(".variation-name").value.toLowerCase();
+
+    const container = document.getElementById(`values-${index}`);
+
+    let imageField = "";
+
+    if (variationName === "color" || variationName === "colour") {
+        imageField = `
+            <input type="file" name="variation_image_${index}[]" 
+                   class="form-control" required>
+        `;
+    }
+
+    const valueHTML = `
+        <div class="d-flex gap-2 mt-2 align-items-center">
+
+            <input type="text" name="variation_value_${index}[]" 
+                   class="form-control" placeholder="Value (e.g. Red)" required>
+
+            <input type="number" name="variation_qty_${index}[]" 
+                   class="form-control" placeholder="Qty" required>
+
+            ${imageField}
+
+            <button type="button" class="btn btn-danger btn-sm"
+                    onclick="this.parentElement.remove()">X</button>
+
+        </div>
+    `;
+
+    container.insertAdjacentHTML("beforeend", valueHTML);
+}
+</script>
 
 {% endblock body %}

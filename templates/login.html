@@ -20,19 +20,26 @@
                     <h2 class="text-center fw-bold mb-4">Login</h2>
 
                     <!-- Django Messages -->
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
-                                {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        {% endfor %}
-                    {% endif %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert 
+            {% if message.tags == 'error' %}
+                alert-danger
+            {% else %}
+                alert-success
+            {% endif %}
+            alert-dismissible fade show" role="alert">
 
+            {{ message }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
 
                     <form method="POST">
-
                         {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ next }}">
                         <!-- Email -->
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Email</label>

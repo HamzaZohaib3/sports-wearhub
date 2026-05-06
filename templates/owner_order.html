@@ -6,14 +6,22 @@
 <div class="container my-5">
     <h2 class="fw-bold mb-4 text-center">📦 Orders for Your Products</h2>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724;">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        {% endfor %}
-    {% endif %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert 
+            {% if message.tags == 'error' %}
+                alert-danger
+            {% else %}
+                alert-success
+            {% endif %}
+            alert-dismissible fade show" role="alert">
+
+            {{ message }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
 
     {% if orders_dict %}
         {% for order_id, data in orders_dict.items %}
@@ -33,10 +41,24 @@
                     <tbody>
                         {% for item in data.items %}
                         <tr>
-                            <td>{{ item.product.name }}</td>
+                            <td>
+                                <strong>{{ item.product_name }}</strong>
+
+                                {% if item.variation_type %}
+                                    <div class="mt-1">
+                                        <span class="badge bg-info text-dark">
+                                            {{ item.variation_type }}: {{ item.variation_value }}
+                                        </span>
+                                    </div>
+                                {% endif %}
+                            </td>
                             <td>{{ item.quantity }}</td>
                             <td>Rs. {{ item.price }}</td>
                         </tr>
+                            <span class="text-muted">
+                                📍 {{ data.order.delivery_address }} &nbsp;|&nbsp; 
+                                📞 {{ data.order.phone }}
+                            </span>
                         {% endfor %}
                     </tbody>
                 </table>
