@@ -4,7 +4,7 @@ from django.db import models
 class Customuser(models.Model):
     username = models.CharField(max_length=18)
     email = models.EmailField(unique=True)
-    password = models.CharField()
+    password = models.CharField(max_length=128)
     checkbox = models.BooleanField(default = False)
     
     def __str__(self):

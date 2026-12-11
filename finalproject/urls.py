@@ -17,9 +17,9 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path
+from django.views.static import serve
 from home import views
 from django.conf import settings
-from django.conf.urls.static import static
 
 urlpatterns = [
     path('',views.home, name='home'),
@@ -45,4 +45,5 @@ urlpatterns = [
     path('delete/<id>/',views.delete, name= 'delete'),
     path('edit/<id>/',views.edit, name= 'edit'),
     path('admin/', admin.site.urls),
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('media/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
+]
